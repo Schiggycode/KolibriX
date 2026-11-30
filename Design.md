@@ -9,3 +9,9 @@ Der Orange Teil soll aus TPU gedruckt werden und der Schwarze aus ASA
 ![Schaltplan](./Bilder/Bild.png)
 
 Das Layout wurde in KiCAD gemacht.
+
+### Test-Aufbau
+
+![Test](.Bilder/Test.png)
+
+Der Test war nötig um die Richtigen Spannungswerte auszulesen und die Schaltung Richtig zu dimensioneren.
