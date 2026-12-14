@@ -12,6 +12,6 @@ Das Layout wurde in KiCAD gemacht.
 
 ### Test-Aufbau
 
-![Test](./Bilder/Test.jpg){: width="300px" }
+<img src="./Bilder/Test.jpg" alt="Test" width="300" />
 
 Der Test war nötig um die Richtigen Spannungswerte auszulesen und die Schaltung Richtig zu dimensioneren.
