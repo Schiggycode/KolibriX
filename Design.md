@@ -15,3 +15,7 @@ Das Layout wurde in KiCAD gemacht.
 <img src="./Bilder/Test.jpg" alt="Test" width="300" />
 
 Der Test war nötig um die Richtigen Spannungswerte auszulesen und die Schaltung Richtig zu dimensioneren.
+
+#### Test 2:
+
+Es wird ein weiterer Test durchgeführt um die werte welche gebraucht werden neu zu berechnen da es nun im Gehäuse gemessen wird.
