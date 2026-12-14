@@ -7,7 +7,7 @@ const unsigned long MAX_TIME  = 2000;  // min 30 BPM
 
 // ADC Schwellen
 const int SCHWELLE      = 1000;             // Platzhalter
-const int BUFFER        = 20;               // Hysterese +/- um SCHWELLE
+const int BUFFER        = 20;               // Schellenbuffer
 const int SCHWELLE_HIGH = SCHWELLE + BUFFER;
 const int SCHWELLE_LOW  = SCHWELLE - BUFFER;
 
@@ -35,21 +35,21 @@ void setup() {
 void loop() {
 
   unsigned long now = millis();
-  if (now - lastSample < SAMPLE_MS) return;   // feste Abtastrate
+  if (now - lastSample < SAMPLE_MS) return;   // min. 30bpm max 200bpm
   lastSample = now;
 
-  signal = 0.8 * signal + 0.2 * analogRead(SENSOR_PIN);  // Glaettung
+  // signal = 0.8 * signal + 0.2 * analogRead(SENSOR_PIN);  // filter
 
-  // Hysterese: zwischen LOW und HIGH bleibt der Zustand
+  // Digitaler-Schmitttrigger
   bool state = before;
   if (signal > SCHWELLE_HIGH)     state = HIGH;
   else if (signal < SCHWELLE_LOW) state = LOW;
 
-  digitalWrite(LED_PIN, state);
+  digitalWrite(LED_PIN, state); // LED zeigt schläge an
 
   if (state == HIGH && before == LOW) {
 
-    unsigned long dt = now - lastBeat;
+    unsigned long dt = now - lastBeat; // downtime zwischen lezten zwei schlägen
 
     if (lastBeat != 0 && dt >= MIN_TIME && dt <= MAX_TIME) {
       HFQ[hfqIndex] = dt;
@@ -61,10 +61,10 @@ void loop() {
         unsigned long sum = 0;
         for (int idx = 0; idx < AVG_COUNT; idx++)
         {
-          sum += HFQ[idx];
+          sum += HFQ[idx]; 
         }
 
-        bpm = 60000UL / (sum / AVG_COUNT);
+        bpm = 60000UL / (sum / AVG_COUNT); //durschnittliche hertzfreqenz von den letzten 5 schlägen
         Serial.println(bpm);
       }
     }
