@@ -20,4 +20,4 @@ Der Test war nötig um die Richtigen Spannungswerte auszulesen und die Schaltung
 
 Es wird ein weiterer Test durchgeführt um die werte welche gebraucht werden neu zu berechnen da es nun im Gehäuse gemessen wird.
 
-<img src="./Bilder/Test2.jpg" alt="Test" width="300" />
+<img src="./Bilder/Test2.jpeg" alt="Test" width="300" />
